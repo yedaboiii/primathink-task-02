@@ -259,3 +259,14 @@ h1, h2, h3 {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
+
+/* Normal sans-serif override & strict filter hiding */
+:root {
+  --font-display: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.service-card.is-hidden,
+.service-card[hidden] {
+  display: none !important;
+}

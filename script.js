@@ -111,7 +111,7 @@
     if (!btn) return;
     const f = btn.dataset.f;
     [...filters.children].forEach((b) => b.classList.toggle("is-active", b === btn));
-    cards.forEach((c) => { c.hidden = f !== "all" && c.dataset.category !== f; });
+    cards.forEach((c) => { const hide = f !== "all" && c.dataset.category !== f; c.hidden = hide; c.classList.toggle("is-hidden", hide); });
   });
 
   // 4. Testimonial Carousel (Hover Pause + Dots)
@@ -220,3 +220,4 @@
 
   $("year").textContent = String(new Date().getFullYear());
 })();
+
