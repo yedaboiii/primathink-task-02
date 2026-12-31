@@ -1,21 +1,15 @@
-# PrimaThink — Service Showcase & Interactive Inquiry Page (Task 02)
+﻿# PrimaThink — Service Showcase & Interactive Inquiry Page (Task 02)
 
-Responsive, framework-free web page inspired by PrimaThink Technologies, built with semantic HTML5, modern CSS (Custom Properties, Grid, Flexbox), and Vanilla JavaScript.
+Framework-free responsive web page inspired by PrimaThink Technologies, built with semantic HTML5, CSS custom properties, and Vanilla JS.
 
-## Links
+- **Repository:** https://github.com/yedaboiii/primathink-task-02
 - **Live Preview:** https://yedaboiii.github.io/primathink-task-02/
-- **GitHub Repository:** https://github.com/yedaboiii/primathink-task-02
 
-## Features Implemented
-- **Sticky Header & Mobile Navigation:** Responsive header that collapses into a smooth hamburger menu on mobile screens (`<= 768px`).
-- **Hero Section:** Highlights core value pillars (*Strategic Brand Consulting*, *ROI Driven Performance*, *Certified Experts*) with a modal CTA.
-- **Interactive Process & Workflow Tabs:** 4-stage workflow tabs (*Project Research*, *Wireframes*, *Design*, *Development*) with fade transitions.
-- **Filterable Services Grid:** Filter between *All*, *Digital Marketing*, and *Web & Tech* across all 6 services; each **Request Quote** button opens the modal with that service pre-selected.
-- **Client Testimonial Carousel:** Includes Previous/Next buttons, dot indicators, and auto-slide pause on hover.
-- **Accessible Consultation Modal:** Closes via close button, backdrop click, or `Esc` key. Includes inline validation, 10-digit phone number check, confirmation state, and JSON logging to the browser console.
-- **Multi-Column Footer:** Includes Services, Quick Links, Training, and PrimaThink locations (Pune, Nagpur, Amravati).
-
-## Tech Stack
-- HTML5
-- CSS3
-- Vanilla JavaScript (ES6+)
+## Highlights
+- Sticky header with accessible mobile drawer (`<= 768px`)
+- Hero with value pillars, platform badges, and consultation trigger
+- 4-stage workflow tabs (`Project Research`, `Wireframes`, `Design`, `Development`) with fade transitions
+- Filterable services grid (`All`, `Digital Marketing`, `Web & Tech`) pre-filling the modal dropdown
+- Testimonial carousel with Prev/Next, dots, and hover auto-pause
+- Accessible modal with 10-digit phone validation, inline errors, confirmation view, and JSON console output
+- 4-column footer with Services, Quick Links, Training, and Pune, Nagpur, and Amravati locations
