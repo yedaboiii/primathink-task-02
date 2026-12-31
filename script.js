@@ -3,148 +3,133 @@
 
   const WORKFLOW_STEPS = {
     research: {
+      tag: "Stage 01 · Discovery",
       title: "Project Research",
-      desc: "We audit competitors, define user personas, map conversion funnels, and set clear KPIs before writing code."
+      desc: "We audit competitors, interview stakeholders, map search intent, and set conversion baselines before touching layout.",
+      deliverables: ["Competitor teardown", "Audience map", "KPI brief"]
     },
     wireframes: {
+      tag: "Stage 02 · Structure",
       title: "Wireframes",
-      desc: "We structure layout hierarchy, navigation paths, and content blocks early to eliminate friction."
+      desc: "We sketch information hierarchy, navigation flows, and proof placement so pages persuade before they look pretty.",
+      deliverables: ["User flows", "Low-fi blueprints", "CTA hierarchy"]
     },
     design: {
+      tag: "Stage 03 · Craft",
       title: "Design",
-      desc: "We craft brand-aligned visual systems, accessible contrast, typography, and responsive component states."
+      desc: "We build cohesive typography, accessible contrast, and responsive components tailored to your brand voice.",
+      deliverables: ["Design tokens", "Responsive UI kit", "Motion notes"]
     },
     dev: {
+      tag: "Stage 04 · Engineering",
       title: "Development",
-      desc: "We engineer fast, maintainable front-end and full-stack solutions ready to scale."
+      desc: "We ship fast, semantic front-end and full-stack builds wired for analytics, SEO, and long-term maintenance.",
+      deliverables: ["Clean codebase", "Speed & SEO QA", "Launch handoff"]
     }
   };
 
   const SERVICES = [
-    { name: "SEO", category: "marketing", label: "Digital Marketing", desc: "Technical audits, on-page optimization, and local search authority." },
-    { name: "Social Media Marketing", category: "marketing", label: "Digital Marketing", desc: "Brand identity, editorial calendars, and social campaigns." },
-    { name: "Paid Ads (PPC)", category: "marketing", label: "Digital Marketing", desc: "High-intent Google & Meta ads engineered for stronger ROAS." },
-    { name: "Website Development", category: "web", label: "Web & Tech", desc: "Responsive, fast, and SEO-ready corporate websites." },
-    { name: "E-Commerce", category: "web", label: "Web & Tech", desc: "Conversion-focused storefronts with streamlined checkout flows." },
-    { name: "Website Maintenance", category: "web", label: "Web & Tech", desc: "Proactive uptime monitoring, security patches, and tuning." }
+    { name: "SEO", category: "marketing", label: "Digital Marketing", desc: "Technical audits, on-page structure, and local search authority that compound." },
+    { name: "Social Media Marketing", category: "marketing", label: "Digital Marketing", desc: "Editorial calendars, creative direction, and community campaigns with a point of view." },
+    { name: "Paid Ads (PPC)", category: "marketing", label: "Digital Marketing", desc: "Search and paid social funnels tuned for qualified pipeline rather than vanity clicks." },
+    { name: "Website Development", category: "web", label: "Web & Tech", desc: "Responsive, fast corporate sites engineered with semantic markup and clean state." },
+    { name: "E-Commerce", category: "web", label: "Web & Tech", desc: "Storefronts built around catalog clarity, frictionless checkout, and repeat orders." },
+    { name: "Website Maintenance", category: "web", label: "Web & Tech", desc: "Uptime monitoring, security patching, backups, and steady performance care." }
   ];
 
   const TESTIMONIALS = [
     { quote: "Recommend this team for Facebook & Instagram Ads Campaign. Happy with ROI!", author: "Kyle Brandon", role: "Marketing Head at Krazy Sa2, USA" },
-    { quote: "PrimaThink rebuilt our web portal and streamlined inbound inquiries within the first month.", author: "Ananya Kulkarni", role: "Operations Director, Vidarbha Retail" },
-    { quote: "Clear communication, dependable delivery timelines, and measurable organic search growth.", author: "Siddharth Joshi", role: "Founder, Nagpur Commerce Hub" }
+    { quote: "PrimaThink rebuilt our web portal and lifted qualified inquiries in the first month.", author: "Ananya Kulkarni", role: "Operations Director, Vidarbha Retail" },
+    { quote: "Clear communication, dependable timelines, and measurable organic search growth.", author: "Siddharth Joshi", role: "Founder, Nagpur Commerce Hub" }
   ];
 
   const $ = (id) => document.getElementById(id);
 
-  // 1. Mobile Navigation
-  const hamburgerBtn = $("hamburgerBtn");
-  const primaryNav = $("primaryNav");
-  const setNavOpen = (isOpen) => {
-    primaryNav.classList.toggle("is-open", isOpen);
-    hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
+  // 1. Sticky Header & Mobile Drawer
+  const burger = $("hamburgerBtn");
+  const nav = $("primaryNav");
+  const setNavOpen = (open) => {
+    nav.classList.toggle("is-open", open);
+    burger.setAttribute("aria-expanded", String(open));
   };
+  burger.addEventListener("click", () => setNavOpen(!nav.classList.contains("is-open")));
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) setNavOpen(false); });
 
-  hamburgerBtn.addEventListener("click", () => {
-    setNavOpen(!primaryNav.classList.contains("is-open"));
-  });
-
-  primaryNav.addEventListener("click", (e) => {
-    if (e.target.closest("a")) setNavOpen(false);
-  });
-
-  // 2. Workflow Tabs (Event Delegation + Fade)
-  const workflowTabs = $("workflowTabs");
-  const workflowPanel = $("workflowPanel");
-  const panelTitle = workflowPanel.querySelector("h3");
-  const panelDesc = workflowPanel.querySelector("p");
+  // 2. Workflow Tabs (Event Delegation + Crossfade)
+  const tabs = $("workflowTabs");
+  const panel = $("workflowPanel");
   let tabTimer = 0;
 
   const selectTab = (btn) => {
     const step = btn && WORKFLOW_STEPS[btn.dataset.k];
     if (!step) return;
-
-    [...workflowTabs.children].forEach((tab) => {
-      const active = tab === btn;
-      tab.classList.toggle("is-active", active);
-      tab.setAttribute("aria-selected", String(active));
+    [...tabs.children].forEach((t) => {
+      const on = t === btn;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", String(on));
     });
-
     clearTimeout(tabTimer);
-    workflowPanel.classList.add("is-fading");
+    panel.classList.add("is-fading");
     tabTimer = setTimeout(() => {
-      panelTitle.textContent = step.title;
-      panelDesc.textContent = step.desc;
-      workflowPanel.classList.remove("is-fading");
+      $("wfTag").textContent = step.tag;
+      $("wfTitle").textContent = step.title;
+      $("wfDesc").textContent = step.desc;
+      $("wfList").innerHTML = step.deliverables.map((d) => `<li>${d}</li>`).join("");
+      panel.classList.remove("is-fading");
     }, 120);
   };
+  tabs.addEventListener("click", (e) => selectTab(e.target.closest(".wf-tab")));
+  selectTab(tabs.firstElementChild);
 
-  workflowTabs.addEventListener("click", (e) => {
-    selectTab(e.target.closest(".tab-btn"));
-  });
-  selectTab(workflowTabs.firstElementChild);
-
-  // 3. Filterable Services Grid + Dropdown Population
-  const servicesGrid = $("servicesGrid");
-  const serviceFilters = $("serviceFilters");
+  // 3. Filterable Services Grid + Select Population
+  const grid = $("servicesGrid");
+  const filters = $("serviceFilters");
   const serviceSelect = $("serviceSelect");
 
   ["General Consultation", ...SERVICES.map((s) => s.name)].forEach((name) => {
     serviceSelect.append(new Option(name, name));
   });
 
-  const cardFrag = document.createDocumentFragment();
-  const serviceCards = SERVICES.map((svc) => {
+  const frag = document.createDocumentFragment();
+  const cards = SERVICES.map((s) => {
     const card = document.createElement("article");
     card.className = "service-card";
-    card.dataset.category = svc.category;
+    card.dataset.category = s.category;
     card.innerHTML = `
-      <span class="service-tag">${svc.label}</span>
-      <h3>${svc.name}</h3>
-      <p>${svc.desc}</p>
-      <button type="button" class="btn btn-secondary" data-modal="${svc.name}">
-        Request Quote
-      </button>
+      <span class="service-tag">${s.label}</span>
+      <h3>${s.name}</h3>
+      <p>${s.desc}</p>
+      <button type="button" class="service-link" data-modal="${s.name}">Request Quote &rarr;</button>
     `;
-    cardFrag.append(card);
+    frag.append(card);
     return card;
   });
-  servicesGrid.append(cardFrag);
+  grid.append(frag);
 
-  serviceFilters.addEventListener("click", (e) => {
-    const btn = e.target.closest(".filter-btn");
+  filters.addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-pill");
     if (!btn) return;
-
-    const filter = btn.dataset.f;
-    [...serviceFilters.children].forEach((b) => {
-      b.classList.toggle("is-active", b === btn);
-    });
-
-    serviceCards.forEach((card) => {
-      card.hidden = filter !== "all" && card.dataset.category !== filter;
-    });
+    const f = btn.dataset.f;
+    [...filters.children].forEach((b) => b.classList.toggle("is-active", b === btn));
+    cards.forEach((c) => { c.hidden = f !== "all" && c.dataset.category !== f; });
   });
 
   // 4. Testimonial Carousel (Hover Pause + Dots)
-  const quoteEl = $("testimonialQuote");
-  const authorEl = $("testimonialAuthor");
-  const roleEl = $("testimonialRole");
-  const dotsEl = $("testimonialDots");
-  const sliderEl = $("testimonialSlider");
-  let slideIdx = 0;
-  let autoTimer = 0;
+  const dots = $("testimonialDots");
+  const slider = $("testimonialSlider");
+  const pauseIndicator = $("pauseIndicator");
+  let idx = 0, timer = 0;
 
   const renderSlide = (next) => {
-    slideIdx = (next + TESTIMONIALS.length) % TESTIMONIALS.length;
-    const item = TESTIMONIALS[slideIdx];
-    quoteEl.textContent = `“${item.quote}”`;
-    authorEl.textContent = item.author;
-    roleEl.textContent = item.role;
-
-    [...dotsEl.children].forEach((dot, i) => {
-      const active = i === slideIdx;
-      dot.classList.toggle("is-active", active);
-      dot.setAttribute("aria-selected", String(active));
+    idx = (next + TESTIMONIALS.length) % TESTIMONIALS.length;
+    const item = TESTIMONIALS[idx];
+    $("testimonialQuote").textContent = `“${item.quote}”`;
+    $("testimonialAuthor").textContent = item.author;
+    $("testimonialRole").textContent = item.role;
+    [...dots.children].forEach((d, i) => {
+      const on = i === idx;
+      d.classList.toggle("is-active", on);
+      d.setAttribute("aria-selected", String(on));
     });
   };
 
@@ -152,112 +137,86 @@
   TESTIMONIALS.forEach((_, i) => {
     const dot = document.createElement("button");
     dot.type = "button";
-    dot.className = "carousel-dot";
     dot.setAttribute("role", "tab");
-    dot.setAttribute("aria-label", `Go to testimonial ${i + 1}`);
+    dot.setAttribute("aria-label", `Show testimonial ${i + 1}`);
     dotFrag.append(dot);
   });
-  dotsEl.append(dotFrag);
-
-  dotsEl.addEventListener("click", (e) => {
-    const index = [...dotsEl.children].indexOf(e.target);
-    if (index >= 0) renderSlide(index);
+  dots.append(dotFrag);
+  dots.addEventListener("click", (e) => {
+    const i = [...dots.children].indexOf(e.target);
+    if (i >= 0) renderSlide(i);
   });
 
-  const startAutoSlide = () => {
-    clearInterval(autoTimer);
-    autoTimer = setInterval(() => renderSlide(slideIdx + 1), 5000);
+  const startAuto = () => {
+    clearInterval(timer);
+    pauseIndicator.textContent = "Auto-rotates every 5s · Hover to pause";
+    timer = setInterval(() => renderSlide(idx + 1), 5000);
+  };
+  const stopAuto = () => {
+    clearInterval(timer);
+    pauseIndicator.textContent = "Paused on hover";
   };
 
-  $("prevSlide").addEventListener("click", () => renderSlide(slideIdx - 1));
-  $("nextSlide").addEventListener("click", () => renderSlide(slideIdx + 1));
-  sliderEl.addEventListener("mouseenter", () => clearInterval(autoTimer));
-  sliderEl.addEventListener("mouseleave", startAutoSlide);
-
+  $("prevSlide").addEventListener("click", () => renderSlide(idx - 1));
+  $("nextSlide").addEventListener("click", () => renderSlide(idx + 1));
+  slider.addEventListener("mouseenter", stopAuto);
+  slider.addEventListener("mouseleave", startAuto);
   renderSlide(0);
-  startAutoSlide();
+  startAuto();
 
-  // 5. Consultation Dialog + 10-Digit Validation + JSON Console Log
+  // 5. Consultation Modal + Validation + JSON Console Log
   const dialog = $("inquiryDialog");
   const form = $("inquiryForm");
-  const confirmationBox = $("confirmationBox");
-  const confirmationMsg = $("confirmationMsg");
+  const okBox = $("confirmationBox");
 
-  const clearErrors = () => {
-    form.querySelectorAll(".error-msg").forEach((el) => {
-      el.textContent = "";
-    });
-  };
-
-  const setError = (field, message) => {
+  const clearErrors = () => form.querySelectorAll(".error-msg").forEach((el) => { el.textContent = ""; });
+  const setError = (field, msg) => {
     const el = form.querySelector(`[data-e="${field}"]`);
-    if (el) el.textContent = message;
+    if (el) el.textContent = msg;
   };
 
   document.addEventListener("click", (e) => {
     const trigger = e.target.closest("[data-modal]");
     if (!trigger) return;
-
     setNavOpen(false);
     clearErrors();
     form.hidden = false;
-    confirmationBox.hidden = true;
+    okBox.hidden = true;
     serviceSelect.value = trigger.dataset.modal;
     dialog.showModal();
   });
 
   $("closeDialog").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (e) => {
-    if (e.target === dialog) dialog.close();
-  });
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     clearErrors();
-
     const data = Object.fromEntries(new FormData(form));
     data.fullName = data.fullName.trim();
     data.email = data.email.trim();
     data.phone = data.phone.replace(/\D/g, "");
     data.brief = data.brief.trim();
 
-    let isValid = true;
-    if (data.fullName.length < 2) {
-      setError("fullName", "Please enter your full name.");
-      isValid = false;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
-      setError("email", "Please enter a valid email address.");
-      isValid = false;
-    }
-    if (!/^\d{10}$/.test(data.phone)) {
-      setError("phone", "Please enter a valid 10-digit phone number.");
-      isValid = false;
-    }
-    if (data.brief.length < 10) {
-      setError("brief", "Please share at least 10 characters about your project.");
-      isValid = false;
-    }
+    let valid = true;
+    if (data.fullName.length < 2) { setError("fullName", "Please enter your full name."); valid = false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { setError("email", "Enter a valid email address."); valid = false; }
+    if (!/^\d{10}$/.test(data.phone)) { setError("phone", "Enter a 10-digit phone number."); valid = false; }
+    if (data.brief.length < 10) { setError("brief", "Share at least 10 characters about your project."); valid = false; }
+    if (!valid) return;
 
-    if (!isValid) return;
-
-    console.log(
-      "PrimaThink Consultation Inquiry:",
-      JSON.stringify({ ...data, submittedAt: new Date().toISOString() }, null, 2)
-    );
-
+    console.log("PrimaThink Consultation Inquiry:", JSON.stringify({ ...data, submittedAt: new Date().toISOString() }, null, 2));
     form.hidden = true;
-    confirmationBox.hidden = false;
-    confirmationMsg.textContent = `Thanks, ${data.fullName}. We logged your ${data.service} inquiry and will contact ${data.email} shortly.`;
+    okBox.hidden = false;
+    $("confirmationMsg").textContent = `Thanks, ${data.fullName}. Your ${data.service} inquiry is logged for ${data.email}.`;
   });
 
   $("newInquiryBtn").addEventListener("click", () => {
     form.reset();
     clearErrors();
-    confirmationBox.hidden = true;
+    okBox.hidden = true;
     form.hidden = false;
   });
 
-  // 6. Footer Year
   $("year").textContent = String(new Date().getFullYear());
 })();
