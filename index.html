@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrimaThink — Digital Marketing &amp; Web Development Company</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Header & Mobile Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo" aria-label="PrimaThink Home">
+        <span class="brand-prima">Prima</span><span class="brand-think">Think</span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+        </ul>
+        <button type="button" class="btn btn-primary" data-open-modal data-service="General Consultation">
+          Get Consultation
+        </button>
+      </nav>
+
+      <button
+        type="button"
+        class="hamburger"
+        id="hamburgerBtn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero Section -->
+    <section class="hero section-pad">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Full-Stack Digital Transformation</p>
+          <h1>Digital Marketing &amp; Web Development Company</h1>
+          <p class="hero-sub">
+            We are a Full-Stack Digital Transformation Company delivering Digital Marketing,
+            Web Development, and Digital Consulting focused on building measurable online brand presence.
+          </p>
+
+          <ul class="pillars-list">
+            <li>Strategic Brand Consulting</li>
+            <li>ROI Driven Performance</li>
+            <li>Certified Experts</li>
+          </ul>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-open-modal data-service="Website Development">
+              Request Consultation
+            </button>
+            <a href="#services" class="btn btn-outline btn-lg">Explore Services</a>
+          </div>
+
+          <div class="partner-strip" aria-label="Certifications and ad platforms">
+            <span>Facebook Blueprint</span>
+            <span>Google Ads</span>
+            <span>HubSpot Academy</span>
+            <span>Bing Ads</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="mockup-card">
+            <div class="mockup-top">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="mockup-body">
+              <div class="stat-pill">
+                <strong>3.4x</strong>
+                <span>Avg. Lead Growth</span>
+              </div>
+              <div class="bar-chart">
+                <div style="height: 45%"></div>
+                <div style="height: 68%"></div>
+                <div style="height: 58%"></div>
+                <div style="height: 86%"></div>
+                <div style="height: 100%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Process & Workflow Tabs -->
+    <section class="process-section section-pad" id="process">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">How We Deliver</p>
+          <h2>Our Trademarks Process &amp; Workflow</h2>
+          <p>Select a stage below to inspect how we move from discovery to production launch.</p>
+        </div>
+
+        <div class="workflow-tabs" role="tablist" aria-label="Workflow stages">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="research">
+            <span class="tab-step">01</span>
+            <span>Project Research</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="wireframes">
+            <span class="tab-step">02</span>
+            <span>Wireframes</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="design">
+            <span class="tab-step">03</span>
+            <span>Design</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="development">
+            <span class="tab-step">04</span>
+            <span>Development</span>
+          </button>
+        </div>
+
+        <div class="tab-panel-card" id="workflowPanel" role="tabpanel" aria-live="polite">
+          <h3 id="workflowTitle">Project Research</h3>
+          <p id="workflowDesc">
+            Project is a process of producing an unusual result. We audit competitors, define user
+            personas, map conversion funnels, and set clear KPIs before writing code.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filterable Services Grid -->
+    <section class="services-section section-pad" id="services">
+      <div class="container">
+        <div class="section-header services-header">
+          <div>
+            <p class="eyebrow">Capabilities</p>
+            <h2>Full Stack Digital Services</h2>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="Filter services">
+            <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="marketing">Digital Marketing</button>
+            <button type="button" class="filter-btn" data-filter="web">Web &amp; Tech</button>
+          </div>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+          <article class="service-card" data-category="marketing">
+            <span class="service-tag">Digital Marketing</span>
+            <h3>SEO</h3>
+            <p>Technical audits, on-page optimization, and local search authority for sustainable organic traffic.</p>
+            <button type="button" class="btn btn-secondary" data-open-modal data-service="SEO">Request Quote</button>
+          </article>
+
+          <article class="service-card" data-category="marketing">
+            <span class="service-tag">Digital Marketing</span>
+            <h3>Social Media Marketing</h3>
+            <p>Creating brand identity, editorial calendars, and engagement campaigns across key social channels.</p>
+            <button type="button" class="btn btn-secondary" data-open-modal data-service="Social Media Marketing">Request Quote</button>
+          </article>
+
+          <article class="service-card" data-category="marketing">
+            <span class="service-tag">Digital Marketing</span>
+            <h3>Paid Ads (PPC)</h3>
+            <p>High-intent Google, Meta, and search ad management engineered for lower CPA and stronger ROAS.</p>
+            <button type="button" class="btn btn-secondary" data-open-modal data-service="Paid Ads (PPC)">Request Quote</button>
+          </article>
+
+          <article class="service-card" data-category="web">
+            <span class="service-tag">Web &amp; Tech</span>
+            <h3>Website Development</h3>
+            <p>Responsive, fast, and SEO-ready corporate websites built with clean semantic architecture.</p>
+            <button type="button" class="btn btn-secondary" data-open-modal data-service="Website Development">Request Quote</button>
+          </article>
+
+          <article class="service-card" data-category="web">
+            <span class="service-tag">Web &amp; Tech</span>
+            <h3>E-Commerce</h3>
+            <p>Conversion-focused storefronts with streamlined checkout flows, catalog management, and analytics.</p>
+            <button type="button" class="btn btn-secondary" data-open-modal data-service="E-Commerce">Request Quote</button>
+          </article>
+
+          <article class="service-card" data-category="web">
+            <span class="service-tag">Web &amp; Tech</span>
+            <h3>Website Maintenance</h3>
+            <p>Proactive uptime monitoring, security patching, backups, and performance tuning.</p>
+            <button type="button" class="btn btn-secondary" data-open-modal data-service="Website Maintenance">Request Quote</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Testimonial Carousel -->
+    <section class="testimonials-section section-pad" id="testimonials">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Client Proof</p>
+          <h2>Trusted by Brands Worldwide</h2>
+        </div>
+
+        <div class="carousel-card" id="testimonialCard" aria-live="polite">
+          <blockquote class="testimonial-quote" id="testimonialQuote"></blockquote>
+          <div class="testimonial-meta">
+            <strong id="testimonialAuthor"></strong>
+            <span id="testimonialRole"></span>
+          </div>
+
+          <div class="carousel-controls">
+            <button type="button" class="icon-btn" id="prevTestimonial" aria-label="Previous testimonial">
+              &larr; Prev
+            </button>
+            <div class="carousel-dots" id="testimonialDots" role="tablist" aria-label="Testimonial slides"></div>
+            <button type="button" class="icon-btn" id="nextTestimonial" aria-label="Next testimonial">
+              Next &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Software Development Services</a></li>
+          <li><a href="#services">Web Development Services</a></li>
+          <li><a href="#services">Social Media Marketing</a></li>
+          <li><a href="#services">SEO Services</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Training</h4>
+        <ul>
+          <li><a href="#services">Digital Marketing Training</a></li>
+          <li><a href="#services">React JS Training</a></li>
+          <li><a href="#services">Python Classes</a></li>
+          <li><a href="#services">WordPress Training Course</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>PrimaThink Locations</h4>
+        <p class="footer-brand">
+          <strong>PrimaThink</strong> — Full-stack digital marketing and transformation services.
+        </p>
+        <p class="footer-cities">Pune &bull; Nagpur &bull; Amravati</p>
+        <p class="footer-contact">Phone: +91 9096544666</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year"></span> PrimaThink Technologies Private Limited. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Consultation Modal -->
+  <div class="modal-backdrop" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modalTitle">Get a Consultation</h2>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="inquiryForm" novalidate>
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="e.g., Rohan Deshmukh" required />
+          <small class="error-msg" data-error-for="fullName"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="rohan@company.com" required />
+          <small class="error-msg" data-error-for="email"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number (10 digits)</label>
+          <input type="tel" id="phone" name="phone" inputmode="numeric" maxlength="10" placeholder="9876543210" required />
+          <small class="error-msg" data-error-for="phone"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="service">Service Interested In</label>
+          <select id="service" name="service">
+            <option value="General Consultation">General Consultation</option>
+            <option value="SEO">SEO</option>
+            <option value="Social Media Marketing">Social Media Marketing</option>
+            <option value="Paid Ads (PPC)">Paid Ads (PPC)</option>
+            <option value="Website Development">Website Development</option>
+            <option value="E-Commerce">E-Commerce</option>
+            <option value="Website Maintenance">Website Maintenance</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="brief">Project Brief</label>
+          <textarea id="brief" name="brief" rows="4" placeholder="Tell us about your goals, timeline, and scope..." required></textarea>
+          <small class="error-msg" data-error-for="brief"></small>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary btn-full">Submit Inquiry</button>
+        </div>
+      </form>
+
+      <div class="confirmation-box" id="confirmationBox" hidden>
+        <h3>Inquiry Received</h3>
+        <p id="confirmationSummary"></p>
+        <button type="button" class="btn btn-outline" id="resetInquiryBtn">Send Another Inquiry</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
