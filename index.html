@@ -3,20 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PrimaThink — Digital Marketing &amp; Web Development Company</title>
+  <title>PrimaThink — Digital Transformation, Web &amp; Marketing</title>
   <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="#home" class="brand-logo" aria-label="PrimaThink Home">
-        <span class="brand-prima">Prima</span>Think
+      <a href="#home" class="brand" aria-label="PrimaThink Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Prima<strong>Think</strong></span>
       </a>
 
-      <nav class="primary-nav" id="primaryNav" aria-label="Main Navigation">
-        <ul class="nav-list">
+      <nav class="nav" id="primaryNav" aria-label="Primary Navigation">
+        <ul class="nav-links">
           <li><a href="#home">Home</a></li>
           <li><a href="#process">Process</a></li>
           <li><a href="#services">Services</a></li>
@@ -29,7 +33,7 @@
 
       <button
         type="button"
-        class="hamburger"
+        class="burger"
         id="hamburgerBtn"
         aria-label="Toggle navigation menu"
         aria-expanded="false"
@@ -37,99 +41,105 @@
       >
         <span></span>
         <span></span>
-        <span></span>
       </button>
     </div>
   </header>
 
   <main id="home">
-    <section class="hero section-pad">
+    <section class="hero">
       <div class="container hero-grid">
-        <div>
+        <div class="hero-copy">
           <p class="eyebrow">Full-Stack Digital Transformation</p>
-          <h1>Digital Marketing &amp; Web Development Company</h1>
-          <p class="hero-sub">
-            We are a Full-Stack Digital Transformation Company delivering Digital Marketing,
-            Web Development, and Digital Consulting focused on measurable online growth.
+          <h1>Websites &amp; growth systems built to earn attention.</h1>
+          <p class="lead">
+            PrimaThink is a Full-Stack Digital Transformation, Web Development, and Digital
+            Marketing company helping ambitious teams ship sharper products and measurable demand.
           </p>
 
-          <ul class="pillars-list">
-            <li>Strategic Brand Consulting</li>
-            <li>ROI Driven Performance</li>
-            <li>Certified Experts</li>
-          </ul>
-
           <div class="hero-actions">
-            <button type="button" class="btn btn-primary" data-modal="Website Development">
+            <button type="button" class="btn btn-primary btn-lg" data-modal="Website Development">
               Get Consultation
             </button>
-            <a href="#services" class="btn btn-outline">Explore Services</a>
+            <a href="#services" class="btn btn-ghost btn-lg">See Services</a>
           </div>
 
-          <ul class="partner-strip" aria-label="Certifications and ad platforms">
-            <li>Facebook Blueprint</li>
-            <li>Google Ads</li>
-            <li>HubSpot Academy</li>
-            <li>Bing Ads</li>
+          <ul class="pillars">
+            <li><strong>Strategic Brand Consulting</strong><span>Positioning before pixels</span></li>
+            <li><strong>ROI Driven Performance</strong><span>Funnel-first execution</span></li>
+            <li><strong>Certified Experts</strong><span>Search, paid &amp; engineering</span></li>
           </ul>
         </div>
 
-        <div class="card stat-card" aria-hidden="true">
-          <strong>3.4x</strong>
-          <span class="muted">Avg. Lead Growth</span>
-          <div class="bar-chart">
-            <i style="--h: 45%"></i>
-            <i style="--h: 68%"></i>
-            <i style="--h: 58%"></i>
-            <i style="--h: 86%"></i>
-            <i style="--h: 100%"></i>
+        <aside class="hero-aside" aria-label="Studio snapshot">
+          <div class="note-card">
+            <div class="note-top">
+              <span>Vidarbha &amp; Pune Desk</span>
+              <span class="live-pill">Booking Q1</span>
+            </div>
+            <p class="note-metric">3.4x</p>
+            <p class="note-caption">Median inbound lead lift across audited web + paid retainers.</p>
+            <dl class="note-stats">
+              <div><dt>Delivery</dt><dd>4-stage sprint</dd></div>
+              <div><dt>Stack</dt><dd>Web &amp; growth</dd></div>
+              <div><dt>Hubs</dt><dd>PNQ · NAG · AMT</dd></div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Workflow</p>
+            <h2>Four stages, zero guesswork.</h2>
+          </div>
+          <p class="section-note">Click any phase to inspect how we scope, prototype, and ship.</p>
+        </div>
+
+        <div class="workflow-layout">
+          <div class="workflow-tabs" id="workflowTabs" role="tablist" aria-label="Workflow stages">
+            <button type="button" class="wf-tab is-active" role="tab" aria-selected="true" data-k="research">
+              <span class="wf-num">01</span>
+              <span>Project Research</span>
+            </button>
+            <button type="button" class="wf-tab" role="tab" aria-selected="false" data-k="wireframes">
+              <span class="wf-num">02</span>
+              <span>Wireframes</span>
+            </button>
+            <button type="button" class="wf-tab" role="tab" aria-selected="false" data-k="design">
+              <span class="wf-num">03</span>
+              <span>Design</span>
+            </button>
+            <button type="button" class="wf-tab" role="tab" aria-selected="false" data-k="dev">
+              <span class="wf-num">04</span>
+              <span>Development</span>
+            </button>
+          </div>
+
+          <div class="wf-panel" id="workflowPanel" role="tabpanel" aria-live="polite">
+            <p class="wf-tag" id="wfTag">Stage 01</p>
+            <h3 id="wfTitle"></h3>
+            <p id="wfDesc"></p>
+            <ul class="wf-deliverables" id="wfList"></ul>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section-pad" id="process">
+    <section class="section section-tinted" id="services">
       <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">How We Deliver</p>
-          <h2>Process &amp; Workflow</h2>
-          <p>Select a stage below to inspect PrimaThink's 4-stage workflow.</p>
-        </div>
-
-        <div class="workflow-tabs" id="workflowTabs" role="tablist" aria-label="Workflow stages">
-          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-k="research">
-            01 Project Research
-          </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-k="wireframes">
-            02 Wireframes
-          </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-k="design">
-            03 Design
-          </button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-k="dev">
-            04 Development
-          </button>
-        </div>
-
-        <div class="card workflow-panel" id="workflowPanel" role="tabpanel" aria-live="polite">
-          <h3></h3>
-          <p></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-pad section-alt" id="services">
-      <div class="container">
-        <div class="section-header services-header">
+        <div class="section-head">
           <div>
             <p class="eyebrow">Capabilities</p>
-            <h2>Full Stack Digital Services</h2>
+            <h2>Services built for real pipeline.</h2>
           </div>
 
-          <div class="filter-group" id="serviceFilters" role="group" aria-label="Filter services">
-            <button type="button" class="filter-btn is-active" data-f="all">All</button>
-            <button type="button" class="filter-btn" data-f="marketing">Digital Marketing</button>
-            <button type="button" class="filter-btn" data-f="web">Web &amp; Tech</button>
+          <div class="filter-bar" id="serviceFilters" role="group" aria-label="Filter services">
+            <button type="button" class="filter-pill is-active" data-f="all">All</button>
+            <button type="button" class="filter-pill" data-f="marketing">Digital Marketing</button>
+            <button type="button" class="filter-pill" data-f="web">Web &amp; Tech</button>
           </div>
         </div>
 
@@ -137,24 +147,28 @@
       </div>
     </section>
 
-    <section class="section-pad" id="testimonials">
+    <section class="section" id="testimonials">
       <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Client Proof</p>
-          <h2>Trusted by Brands Worldwide</h2>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Client Notes</p>
+            <h2>Words from teams we’ve backed.</h2>
+          </div>
+          <p class="section-note" id="pauseIndicator">Auto-rotates every 5s · Hover to pause</p>
         </div>
 
-        <div class="card testimonial-card" id="testimonialSlider" aria-live="polite">
-          <blockquote id="testimonialQuote"></blockquote>
-          <div class="testimonial-meta">
-            <strong id="testimonialAuthor"></strong>
-            <span id="testimonialRole"></span>
-          </div>
-
-          <div class="carousel-controls">
-            <button type="button" class="filter-btn" id="prevSlide" aria-label="Previous testimonial">Prev</button>
-            <div class="carousel-dots" id="testimonialDots" role="tablist" aria-label="Testimonial slides"></div>
-            <button type="button" class="filter-btn" id="nextSlide" aria-label="Next testimonial">Next</button>
+        <div class="quote-stage" id="testimonialSlider" aria-live="polite">
+          <blockquote class="quote-text" id="testimonialQuote"></blockquote>
+          <div class="quote-footer">
+            <div class="quote-author">
+              <strong id="testimonialAuthor"></strong>
+              <span id="testimonialRole"></span>
+            </div>
+            <div class="quote-controls">
+              <button type="button" class="filter-pill" id="prevSlide" aria-label="Previous testimonial">&larr;</button>
+              <div class="quote-dots" id="testimonialDots" role="tablist" aria-label="Select testimonial"></div>
+              <button type="button" class="filter-pill" id="nextSlide" aria-label="Next testimonial">&rarr;</button>
+            </div>
           </div>
         </div>
       </div>
@@ -163,12 +177,23 @@
 
   <footer class="site-footer">
     <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand brand-light">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Prima<strong>Think</strong></span>
+        </a>
+        <p>Full-stack digital transformation, engineering, and performance marketing.</p>
+        <p class="footer-cities">Pune &middot; Nagpur &middot; Amravati</p>
+      </div>
+
       <div>
         <h4>Services</h4>
         <ul>
           <li><a href="#services">SEO</a></li>
           <li><a href="#services">Social Media Marketing</a></li>
           <li><a href="#services">Paid Ads (PPC)</a></li>
+          <li><a href="#services">Website Development</a></li>
+          <li><a href="#services">E-Commerce</a></li>
           <li><a href="#services">Website Maintenance</a></li>
         </ul>
       </div>
@@ -186,59 +211,68 @@
       <div>
         <h4>Training</h4>
         <ul>
-          <li><a href="#services">Digital Marketing</a></li>
-          <li><a href="#services">React JS</a></li>
-          <li><a href="#services">Python</a></li>
-          <li><a href="#services">WordPress</a></li>
+          <li><a href="#services">Digital Marketing Training</a></li>
+          <li><a href="#services">React JS Training</a></li>
+          <li><a href="#services">Python Classes</a></li>
+          <li><a href="#services">WordPress Training</a></li>
         </ul>
-      </div>
-
-      <div>
-        <h4>Locations</h4>
-        <p>PrimaThink</p>
-        <p>Pune &bull; Nagpur &bull; Amravati</p>
-        <p>+91 9096544666</p>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      &copy; <span id="year"></span> PrimaThink Technologies Pvt. Ltd.
+      <span>&copy; <span id="year"></span> PrimaThink Technologies Pvt. Ltd.</span>
+      <span>+91 9096544666</span>
     </div>
   </footer>
 
   <dialog class="inquiry-dialog" id="inquiryDialog" aria-labelledby="dialogTitle">
-    <div class="dialog-head">
-      <h2 id="dialogTitle">Consultation Inquiry</h2>
-      <button type="button" class="filter-btn" id="closeDialog" aria-label="Close modal">&times;</button>
+    <div class="dialog-header">
+      <div>
+        <p class="eyebrow">Consultation</p>
+        <h2 id="dialogTitle">Start a Project Brief</h2>
+      </div>
+      <button type="button" class="dialog-close" id="closeDialog" aria-label="Close modal">&times;</button>
     </div>
 
     <form id="inquiryForm" novalidate>
-      <label for="fullName">Full Name</label>
-      <input id="fullName" name="fullName" type="text" required />
-      <small class="error-msg" data-e="fullName"></small>
+      <div class="field">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" name="fullName" type="text" placeholder="Your full name" required />
+        <small class="error-msg" data-e="fullName"></small>
+      </div>
 
-      <label for="email">Email</label>
-      <input id="email" name="email" type="email" required />
-      <small class="error-msg" data-e="email"></small>
+      <div class="field-row">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@company.com" required />
+          <small class="error-msg" data-e="email"></small>
+        </div>
 
-      <label for="phone">Phone Number (10 digits)</label>
-      <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" required />
-      <small class="error-msg" data-e="phone"></small>
+        <div class="field">
+          <label for="phone">Phone Number (10 digits)</label>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" required />
+          <small class="error-msg" data-e="phone"></small>
+        </div>
+      </div>
 
-      <label for="serviceSelect">Service Interested In</label>
-      <select id="serviceSelect" name="service"></select>
+      <div class="field">
+        <label for="serviceSelect">Service Interested In</label>
+        <select id="serviceSelect" name="service"></select>
+      </div>
 
-      <label for="brief">Project Brief</label>
-      <textarea id="brief" name="brief" rows="3" required></textarea>
-      <small class="error-msg" data-e="brief"></small>
+      <div class="field">
+        <label for="brief">Project Brief</label>
+        <textarea id="brief" name="brief" rows="4" placeholder="Goals, timeline, and current site URL..." required></textarea>
+        <small class="error-msg" data-e="brief"></small>
+      </div>
 
-      <button type="submit" class="btn btn-primary btn-full">Submit Inquiry</button>
+      <button type="submit" class="btn btn-primary btn-lg btn-full">Send Inquiry</button>
     </form>
 
     <div class="confirmation-box" id="confirmationBox" hidden>
-      <h3>Inquiry Sent</h3>
+      <h3>Inquiry logged</h3>
       <p id="confirmationMsg"></p>
-      <button type="button" class="filter-btn" id="newInquiryBtn">Send Another</button>
+      <button type="button" class="filter-pill" id="newInquiryBtn">Send Another Inquiry</button>
     </div>
   </dialog>
 </body>
